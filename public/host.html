@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Host · Family Night</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#141b2d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f2c48'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23c9a24a' font-family='Georgia'>F</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/host.css" />
+    <link rel="stylesheet" href="assets/css/party.css" />
+    <link rel="stylesheet" href="assets/css/themes.css" />
+</head>
+<body class="host">
+  <div class="app" id="app">
+    <header class="topbar hidden" id="topbar">
+      <div class="brand">Family <span>Night</span></div>
+      <nav id="nav">
+        <button data-go="home">Home</button>
+        <button data-go="schedule">Schedule</button>
+        <button data-go="teams">Teams</button>
+        <button data-go="quiz">Quiz</button>
+        <button data-go="picture">Picture guess</button>
+        <button data-go="flashback">Watch highlights</button>
+        <button data-go="questions">Questions</button>
+      </nav>
+      <button class="iconbtn tv" id="tvBtn" title="Open the TV screen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>TV screen</span></button>
+      <button class="iconbtn" id="voice" title="Host voice (V)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button class="iconbtn" id="mute" title="Sound on/off (M)">🔊</button>
+      <button class="iconbtn" id="fs" title="Full screen (F)">⛶</button>
+    </header>
+    <main class="stage" id="stage"><div class="spinner"></div></main>
+  </div>
+  <div class="hairline bottom"></div>
+  <script type="module" src="assets/js/host/main.js"></script>
+</body>
+</html>

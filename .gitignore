@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env
+# Family videos and photos stay on your computer
+content/videos/
+public/assets/video/
+.wrangler/
+supabase/.temp/
+supabase/.branches/

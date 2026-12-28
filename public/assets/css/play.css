@@ -1,0 +1,84 @@
+/* Player phone screen: one phone per team (an adult with a kid), so big tap targets and simple words. */
+body.play { min-height: 100dvh; overscroll-behavior: none; }
+.play .app { min-height: 100dvh; display: flex; flex-direction: column; }
+.pbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px;
+  font-family: var(--font-display); font-weight: 600; background: rgba(15, 22, 41, 0.55);
+}
+.pbar .team { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; min-width: 0; }
+.pbar .team span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pbar .score { background: var(--cream); color: var(--navy-900); border-radius: 999px; padding: 4px 12px; font-size: 1.05rem; white-space: nowrap; }
+.pmain { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; gap: 16px; }
+.pmain h1 { font-size: clamp(2rem, 9vw, 3rem); }
+.pmain h2 { font-size: clamp(1.5rem, 7vw, 2.2rem); }
+.pmain p { color: var(--peach); font-size: 1.15rem; margin: 0; }
+.logo { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.2rem, 11vw, 3.4rem); line-height: 1; }
+.logo span { color: var(--coral); }
+.pinput {
+  width: min(340px, 86vw); text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 2.4rem; letter-spacing: 0.15em;
+  padding: 14px; border-radius: 20px; border: 3px solid rgba(244, 237, 225, 0.25); background: var(--cream); color: var(--navy-900); outline: none;
+}
+.pinput.name { font-size: 1.6rem; letter-spacing: 0; }
+.pinput:focus { border-color: var(--coral); }
+.pmain .btn { font-size: 1.5rem; padding: 0.7em 2em; width: min(340px, 86vw); }
+.emojis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: min(340px, 86vw); }
+.emojis button { font-size: 1.8rem; aspect-ratio: 1; border-radius: 14px; border: 0; background: rgba(244, 237, 225, 0.1); }
+.emojis button.on { background: var(--coral); transform: scale(1.08); }
+.ideas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; width: min(360px, 90vw); }
+.ideas button { border: 0; border-radius: 999px; padding: 6px 12px; background: rgba(244, 237, 225, 0.1); color: var(--cream); font-weight: 700; font-size: 0.9rem; }
+
+/* Answer pad */
+.pad { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; padding: 12px; }
+.pad.two { grid-template-columns: 1fr; }
+.pad button {
+  border: 0; border-radius: 24px; background: var(--c); color: #fff; box-shadow: 0 8px 0 var(--cd);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px;
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 5vw, 1.7rem); line-height: 1.1;
+  transition: transform 0.08s, box-shadow 0.08s; animation: popIn 0.35s both; touch-action: manipulation;
+}
+.pad button:nth-child(2) { animation-delay: 0.05s; } .pad button:nth-child(3) { animation-delay: 0.1s; } .pad button:nth-child(4) { animation-delay: 0.15s; }
+.pad button:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--cd); }
+.pad button .shape { font-size: clamp(2.8rem, 15vw, 4.5rem); display: flex; }
+.qinfo { padding: 10px 16px 0; text-align: center; font-family: var(--font-display); }
+.qinfo .qt { font-size: clamp(1.05rem, 4.6vw, 1.4rem); font-weight: 600; line-height: 1.15; }
+.qinfo .tm { color: var(--peach); font-size: 0.95rem; }
+.ptimer { height: 8px; margin: 10px 16px 0; border-radius: 99px; background: rgba(244, 237, 225, 0.15); overflow: hidden; }
+.ptimer i { display: block; height: 100%; background: var(--sage); }
+.ptimer.hurry i { background: var(--coral); }
+
+.locked .shape-big { width: 120px; height: 120px; border-radius: 30px; background: var(--c); display: grid; place-items: center; font-size: 4rem; box-shadow: 0 8px 0 var(--cd); animation: popIn 0.4s both; }
+.result { width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.result.good { background: radial-gradient(circle at 50% 40%, rgba(79, 178, 134, 0.55), transparent 70%); }
+.result.bad { background: radial-gradient(circle at 50% 40%, rgba(224, 96, 74, 0.5), transparent 70%); }
+.result .mark { font-size: 5.5rem; animation: popIn 0.5s both; }
+.result.bad .mark { animation: shake 0.5s both; }
+.result .pts { font-family: var(--font-display); font-weight: 600; font-size: 2.6rem; background: rgba(15, 22, 41, 0.5); border-radius: 999px; padding: 4px 24px; }
+.rankline { font-family: var(--font-display); font-size: 1.4rem; }
+.rankline b { color: var(--gold); font-size: 1.8rem; }
+.streak { color: var(--gold); font-weight: 600; }
+.countbig { font-family: var(--font-display); font-weight: 600; font-size: 6rem; color: var(--coral); animation: popIn 0.4s both; line-height: 1; }
+.leave { background: none; border: 0; color: rgba(244, 237, 225, 0.45); font-size: 0.85rem; text-decoration: underline; margin-bottom: 18px; }
+.stepdots { display: flex; gap: 8px; justify-content: center; }
+.stepdots i { width: 28px; height: 6px; border-radius: 99px; background: rgba(244, 237, 225, 0.2); }
+.stepdots i.on { background: var(--coral); }
+.fine { font-size: 0.9rem !important; opacity: 0.6; }
+.emojis button { position: relative; }
+.emojis button.on::after { content: '✓'; position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; background: var(--cream); color: var(--navy-900); font-size: 0.75rem; font-weight: 600; display: grid; place-items: center; }
+
+/* ---------- Modern theme (phones) ---------- */
+.logo { font-weight: 600; }
+.logo span { color: var(--gold); }
+.pbar { font-weight: 600; }
+.pinput { border-width: 2px; border-radius: 14px; font-weight: 600; }
+.pinput:focus { border-color: var(--gold); }
+.emojis button { border-radius: 12px; }
+.emojis button.on { background: var(--gold); }
+.ideas button { font-weight: 500; }
+.stepdots i.on { background: var(--gold); }
+.pad button { box-shadow: 0 5px 0 var(--cd); border-radius: 18px; font-weight: 600; }
+.countbig { color: var(--gold); font-weight: 600; }
+.result.good { background: radial-gradient(circle at 50% 40%, rgba(95, 154, 120, 0.45), transparent 70%); }
+.result.bad { background: radial-gradient(circle at 50% 40%, rgba(185, 88, 74, 0.35), transparent 70%); }
+.result .pts { font-weight: 600; }
+.rankline b { color: var(--gold); }
+.streak { color: var(--gold); }
