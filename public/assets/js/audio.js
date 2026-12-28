@@ -141,27 +141,6 @@ const SONGS = {
       if (step === 0 || step === 10) bass(dest, ch[0] - 24, t, 0.35, 0.2);
     },
   },
-  'q-tamil': { // drone + a sliding, festive melody over a hand-drum style beat
-    bpm: 118,
-    steps: 16,
-    scale: [60, 61, 64, 65, 67, 68, 71, 72],
-    play(dest, step, bar, t) {
-      if (step === 0) { bass(dest, 48, t, 1.9, 0.25); bass(dest, 55, t, 1.9, 0.12); }
-      if ([0, 3, 6, 10, 12].includes(step)) kick(dest, t, step === 0 ? 0.35 : 0.18);
-      if ([2, 7, 11, 14, 15].includes(step)) noise(dest, t, 0.05, 0.09, 1400);
-      const phrase = [[0, 2, 4, 5], [4, 5, 7, 5], [5, 4, 2, 1], [2, 1, 0, 0]][bar % 4];
-      if (step % 4 === 0) pluck(dest, this.scale[phrase[step / 4]] + 12, t, 0.15);
-      if (step % 4 === 2 && bar % 2) pluck(dest, this.scale[phrase[(step - 2) / 4]] + 24, t, 0.06);
-    },
-  },
-  'q-islamic': { // calm: no melody, a soft low pad and a gentle clock tick
-    bpm: 60,
-    steps: 4,
-    play(dest, step, bar, t) {
-      if (step === 0 && bar % 2 === 0) { tone(dest, { freq: midi(43), start: t, type: 'sine', vol: 0.12, dur: 7.5, attack: 1.5 }); tone(dest, { freq: midi(50), start: t, type: 'sine', vol: 0.07, dur: 7.5, attack: 2 }); }
-      tone(dest, { freq: 1800, start: t, type: 'sine', vol: 0.025, dur: 0.03 });
-    },
-  },
   'q-family': { // warm, easy pluck groove
     bpm: 112,
     steps: 16,

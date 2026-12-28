@@ -149,7 +149,7 @@ Uploading replaces all quiz questions and **ends any open game**, so do it befor
 - **Team builder:** change the example names in `public/assets/js/host/teams.js`, or type names on the night.
 - **Photos:** Picture guess → **Manage photos**. You can blur or cover parts of a photo and reveal them one by one.
 - **Highlights video:** open **Watch highlights** and pick a video file from your laptop. It is not uploaded anywhere. A YouTube link also works.
-- **Look and music:** each round can take a `theme:` line (`general`, `kids-movies`, `tamil-hindi`, `islamic`, `family`).
+- **Look and music:** each round can take a `theme:` line (`general`, `kids-movies`, `family`).
 
 Trivia goes out of date. The sample questions describe 2026, so check them before you play.
 

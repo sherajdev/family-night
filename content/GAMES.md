@@ -12,7 +12,7 @@ Syncing replaces all quiz questions with the ones below and ends any open game, 
 Format rules (the script reads these, so keep the shape):
 
 - Quiz questions are numbered lines under `### Round: <name>`. Rounds play in the order they appear here.
-- Under a round heading you can add `theme: <name>` to pick the round's look and music: `kids-movies`, `tamil-hindi`, `islamic`, `family` or `general`. Without it the round name decides (Kids Movies, Tamil/Hindi, Islamic, Family), and anything else uses `general`.
+- Under a round heading you can add `theme: <name>` to pick the round's look and music: `kids-movies`, `family` or `general`. Without it the round name decides (Kids Movies, Family), and anything else uses `general`.
 - Put `(off)` at the start of a question to keep it but skip it in games.
 - Answers are `- [x]` (right answer, exactly one) and `- [ ]` (wrong), 2 to 4 of them.
 - The last line of a question is `- timer: 20s · points: 1000`. Timer: 10, 15, 20, 30, 45 or 60. Points: 0, 500, 1000 or 2000.

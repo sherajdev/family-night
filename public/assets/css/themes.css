@@ -1,6 +1,6 @@
 /* =====================================================================
    Round themes. body[data-theme] is set by themes.js:
-   general · kids-movies · tamil-hindi · islamic · family.
+   general · kids-movies · family.
    Host gets a decorative .theme-bg layer; phones only change colours.
    All motifs are original CSS/SVG/emoji. Text keeps dark-on-light or light-on-dark contrast.
    ===================================================================== */
@@ -26,43 +26,6 @@ body[data-theme='kids-movies'] {
 @keyframes filmRoll { to { background-position: 44px 9px, 44px 27px, 0 0; } }
 body[data-theme='kids-movies'] .theme-bg .m { opacity: 0.35; }
 
-/* ---- Tamil & Hindi Movies: magenta, saffron and gold, marquee bulbs and velvet curtains ---- */
-body[data-theme='tamil-hindi'] {
-  --gold: #ffc078; --coral: #ffb000; --coral-deep: #e8590c; --sage: #ff8fd8; --sky: #ffa94d;
-  background: radial-gradient(900px 600px at 50% -10%, rgba(255, 176, 0, 0.35), transparent 60%),
-    radial-gradient(700px 500px at 100% 100%, rgba(230, 73, 128, 0.45), transparent 60%),
-    linear-gradient(160deg, #a61e4d, #6b0f3a 50%, #350a24);
-}
-body[data-theme='tamil-hindi'] { --gold: #ffd43b; }
-.theme-bg .bulbs { position: absolute; left: 0; right: 0; height: 22px;
-  background: radial-gradient(circle, #fff3bf 0 4px, rgba(255, 212, 59, 0.6) 5px, transparent 9px) 0 0 / 34px 22px repeat-x;
-  filter: drop-shadow(0 0 6px #ffd43b); animation: twinkle 1.2s steps(2) infinite; }
-.theme-bg .bulbs.top { top: 6px; } .theme-bg .bulbs.bottom { bottom: 6px; animation-delay: -0.6s; }
-@keyframes twinkle { 50% { opacity: 0.45; } }
-.theme-bg .curtain { position: absolute; top: 0; bottom: 0; width: 7vw; opacity: 0.55;
-  background: repeating-linear-gradient(90deg, #7d0b2e 0 18px, #a8143f 18px 30px, #5c0722 30px 40px); }
-.theme-bg .curtain.l { left: 0; border-right: 4px solid #ffd43b; } .theme-bg .curtain.r { right: 0; border-left: 4px solid #ffd43b; }
-body[data-theme='tamil-hindi'] .theme-bg .m { opacity: 0.4; }
-
-/* ---- Islamic: deep green and gold, eight-point star pattern, lanterns, crescent. Calm motion. ---- */
-body[data-theme='islamic'] {
-  --gold: #e9c46a; --coral: #e9c46a; --coral-deep: #b08a2e; --sage: #8fd5a6; --sky: #63c5b4;
-  background: radial-gradient(900px 650px at 50% 0%, rgba(233, 196, 106, 0.22), transparent 60%),
-    linear-gradient(170deg, #0f5c45, #0a3d30 55%, #062a21);
-}
-.theme-bg .geo { position: absolute; inset: 0; opacity: 0.13;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e9c46a' stroke-width='2'%3E%3Crect x='30' y='30' width='60' height='60'/%3E%3Crect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='14'/%3E%3Cpath d='M0 0l30 30M120 0L90 30M0 120l30-30M120 120L90 90'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px; animation: geoDrift 60s linear infinite; }
-@keyframes geoDrift { to { background-position: 120px 120px; } }
-.theme-bg .lantern { position: absolute; top: -6px; width: clamp(40px, 4vw, 70px); color: #e9c46a; opacity: 0.7; transform-origin: top center; animation: sway 5s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(255, 230, 150, 0.6)); }
-.theme-bg .lantern.l1 { left: 6%; } .theme-bg .lantern.l2 { right: 7%; animation-delay: -2s; width: clamp(34px, 3.2vw, 56px); } .theme-bg .lantern.l3 { left: 18%; animation-delay: -3.5s; width: clamp(28px, 2.6vw, 46px); }
-.theme-bg .lantern svg { width: 100%; height: auto; display: block; }
-@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-.theme-bg .crescent { position: absolute; right: 6%; bottom: 8%; width: clamp(70px, 8vw, 140px); aspect-ratio: 1; border-radius: 50%;
-  box-shadow: inset clamp(14px, 1.6vw, 28px) clamp(-10px, -1vw, -6px) 0 0 #e9c46a; transform: rotate(-20deg); opacity: 0.55; filter: drop-shadow(0 0 14px rgba(233, 196, 106, 0.5)); }
-body[data-theme='islamic'] .ring.hurry, body[data-theme='islamic'] .q-meta.mult { animation: none; }
-body[data-theme='islamic'] .seat.taken .em, body[data-theme='islamic'] .round-intro .ico { animation: none; }
-
 /* ---- Family: cosy terracotta, peach and warm wood, scattered photo frames ---- */
 body[data-theme='family'] {
   --gold: #ffd8a8; --coral: #ffa94d; --coral-deep: #d9480f; --sage: #96f2d7; --sky: #ffc9a0;
@@ -83,19 +46,6 @@ body[data-theme='kids-movies'] .intro-overlay { background: radial-gradient(circ
 body[data-theme='kids-movies'] .intro-deco { background:
   radial-gradient(circle at 50% 50%, transparent 0 30vmin, rgba(255, 212, 59, 0.25) 30vmin 31vmin, transparent 31vmin),
   conic-gradient(from 0deg, transparent 0 12deg, rgba(255, 255, 255, 0.08) 12deg 24deg) center / 100% 100%; animation: spinSlow 18s linear infinite; }
-body[data-theme='tamil-hindi'] .intro-overlay { background: radial-gradient(circle, rgba(166, 30, 77, 0.95), rgba(53, 10, 36, 0.98)); }
-body[data-theme='tamil-hindi'] .intro-overlay::before { background: repeating-conic-gradient(rgba(255, 176, 0, 0.12) 0 8deg, transparent 8deg 16deg); }
-body[data-theme='tamil-hindi'] .intro-deco { inset: 8vh 10vw; border-radius: 28px; border: 14px solid transparent;
-  background: radial-gradient(circle, #fff3bf 0 5px, rgba(255, 212, 59, 0.6) 6px, transparent 10px) 0 0 / 36px 36px repeat border-box;
-  -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
-  filter: drop-shadow(0 0 10px #ffd43b); animation: twinkle 0.9s steps(2) infinite; }
-body[data-theme='islamic'] .intro-overlay { background: radial-gradient(circle, rgba(15, 92, 69, 0.96), rgba(6, 42, 33, 0.99)); }
-body[data-theme='islamic'] .intro-overlay::before { background: none; }
-body[data-theme='islamic'] .intro-deco { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23e9c46a' stroke-width='1.6' opacity='.55'%3E%3Crect x='50' y='50' width='100' height='100'/%3E%3Crect x='50' y='50' width='100' height='100' transform='rotate(45 100 100)'/%3E%3Crect x='65' y='65' width='70' height='70'/%3E%3Crect x='65' y='65' width='70' height='70' transform='rotate(45 100 100)'/%3E%3Ccircle cx='100' cy='100' r='88'/%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: center; background-size: min(86vh, 86vw); opacity: 0.4; animation: spinSlow 80s linear infinite; }
-body[data-theme='islamic'] .round-intro { animation: fadeRise 1.2s ease both; }
-body[data-theme='islamic'] .burst { display: none; }
-@keyframes fadeRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 body[data-theme='family'] .intro-overlay { background: radial-gradient(circle, rgba(156, 66, 33, 0.95), rgba(61, 26, 14, 0.98)); }
 body[data-theme='family'] .intro-overlay::before { background: repeating-conic-gradient(rgba(255, 216, 168, 0.08) 0 10deg, transparent 10deg 20deg); }
 body[data-theme='family'] .intro-deco::before, body[data-theme='family'] .intro-deco::after { content: ''; position: absolute; width: 18vmin; aspect-ratio: 0.85; background: #fff8ef; border: 10px solid #fff8ef; border-bottom-width: 34px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
@@ -120,7 +70,7 @@ body:not([data-theme='general']) .board h1, body:not([data-theme='general']) .ro
 .badge-ic.xs { width: 1.35em; height: 1.35em; border-width: 2px; }
 .badge-ic.sm { width: 1.5em; height: 1.5em; }
 .badge-ic.xl { width: 1em; height: 1em; font-size: clamp(8rem, 16vw, 15rem); border-width: 0.05em; box-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.3); }
-.b-kids-movies { background: #7c5cff; } .b-tamil-hindi { background: #e64980; } .b-islamic { background: #0f7a5b; }
+.b-kids-movies { background: #7c5cff; }
 .b-family { background: #ff922b; } .b-general { background: #3d7bff; }
 .round-intro .ico { display: block; margin: 1vh auto; }
 .round-intro .ico .badge-ic.xl { font-size: clamp(7rem, 13vw, 12rem); }

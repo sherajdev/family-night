@@ -10,7 +10,7 @@ const md = readFileSync(new URL('content/GAMES.md', root), 'utf8');
 const config = readFileSync(new URL('public/assets/js/config.js', root), 'utf8');
 const SUPABASE_URL = config.match(/SUPABASE_URL = '([^']+)'/)[1];
 const KEY = process.env.SUPABASE_ANON_KEY || config.match(/SUPABASE_ANON_KEY =\s*'([^']+)'/)[1];
-const THEME_KEYS = ['general', 'kids-movies', 'tamil-hindi', 'islamic', 'family'];
+const THEME_KEYS = ['general', 'kids-movies', 'family'];
 
 export function parse(text) {
   const out = { schedule: [], questions: [], pictures: [], whoami: [], themes: {} };

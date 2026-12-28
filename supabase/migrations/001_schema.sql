@@ -11,7 +11,7 @@ create table public.images (
 
 create table public.questions (
   id uuid primary key default gen_random_uuid(),
-  category text not null,             -- round name: Movies, Islamic, Family, or anything new
+  category text not null,             -- round name: Movies, Family, or anything new
   text text not null,
   choices text[] not null,            -- 2 to 4 answers
   correct int not null,               -- index into choices

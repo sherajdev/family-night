@@ -13,8 +13,6 @@ const PATHS = {
     <path d="M11 20h26l-3.5 22h-19z" fill="${CR}"/><path d="M17.5 20l1.5 22M24 20v22M30.5 20L29 42" stroke="${RD}" stroke-width="3.4"/><path d="M11 20h26l-3.5 22h-19z"/>`,
   reel: `<circle cx="22" cy="26" r="15" fill="${G}"/><circle cx="22" cy="26" r="3.5" fill="${N}"/><circle cx="22" cy="16" r="3.8" fill="${N}"/><circle cx="22" cy="36" r="3.8" fill="${N}"/><circle cx="12.5" cy="26" r="3.8" fill="${N}"/><circle cx="31.5" cy="26" r="3.8" fill="${N}"/>
     <path d="M37 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="${GR}" stroke-width="2.2"/>`,
-  crescent: `<path d="M27 8a17 17 0 1 0 13 26A14 14 0 1 1 27 8z" fill="${G}"/>
-    <path d="M36 4v5" /><path d="M32 9h8l2 4H30z" fill="${GR}"/><path d="M30.5 13h11l-1.5 13h-8z" fill="${CR}"/><path d="M32 26h8l-1.5 3h-5z" fill="${GR}"/><circle cx="36" cy="19.5" r="2.2" fill="${G}" stroke-width="1.8"/>`,
   frame: `<rect x="7" y="9" width="34" height="30" rx="3" fill="${CR}" transform="rotate(-6 24 24)"/><rect x="12" y="14" width="24" height="17" rx="1.5" fill="${GR}" transform="rotate(-6 24 24)"/>
     <path d="M24 29.5c-4.5-3-7-5.2-7-8a3.6 3.6 0 0 1 7-1.2 3.6 3.6 0 0 1 7 1.2c0 2.8-2.5 5-7 8z" fill="${RD}" stroke-width="2.2" transform="rotate(-6 24 24)"/>`,
   house: `<path d="M7 23L24 8l17 15" fill="${GR}"/><path d="M11 21v19h26V21" fill="${G}"/><path d="M7 23L24 8l17 15z" fill="${GR}"/><rect x="20" y="28" width="8" height="12" rx="1" fill="${N}"/><rect x="29.5" y="25" width="5" height="5" fill="${CR}" stroke-width="2"/><path d="M14 30h3" stroke="${N}"/>`,
@@ -56,7 +54,7 @@ export function icon(name, cls = '') {
 }
 
 // Round badges: the round's icon inside a coloured circle.
-export const ROUND_ICON = { 'kids-movies': 'popcorn', 'tamil-hindi': 'reel', islamic: 'crescent', family: 'frame', general: 'house' };
+export const ROUND_ICON = { 'kids-movies': 'popcorn', family: 'frame', general: 'house' };
 export function badge(theme, cls = '') {
   const t = ROUND_ICON[theme] ? theme : 'general';
   return `<span class="badge-ic b-${t} ${cls}">${icon(ROUND_ICON[t])}</span>`;

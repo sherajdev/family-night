@@ -338,8 +338,7 @@ function tickQuestion() {
       intro.innerHTML = `<div class="intro-deco"></div><div class="round-intro"><div class="r">Round ${q.round}</div><span class="ico">${badge(th, 'xl')}</span><h1>${esc(q.category)}</h1></div><div class="burst"></div>`;
       stopMusic();
       sfx('whoosh');
-      if (th === 'islamic') later(() => sfx('reveal'), 380); // calm entrance for the Islamic round
-      else later(() => { sfx('stamp'); sfx('reveal'); H.stage.classList.add('shake'); later(() => H.stage.classList.remove('shake'), 500); }, 380);
+      later(() => { sfx('stamp'); sfx('reveal'); H.stage.classList.add('shake'); later(() => H.stage.classList.remove('shake'), 500); }, 380);
       later(() => say(pick('round', [`Round ${q.round}: ${q.category}! Phones at the ready.`, `Here comes round ${q.round}: ${q.category}!`, `Round ${q.round}. ${q.category}. Let's go!`])), 900);
     }
     return;

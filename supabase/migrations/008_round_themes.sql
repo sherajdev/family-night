@@ -65,4 +65,4 @@ begin perform _require_host(p);
   return g; end $$;
 
 -- Themes from GAMES.md, applied without touching questions.
-update content set data = data || jsonb_build_object('themes', jsonb_build_object('Movies','kids-movies','Tamil & Hindi Movies','tamil-hindi','Islamic','islamic','Family','family')) where id = 1;
+update content set data = data || jsonb_build_object('themes', jsonb_build_object('Movies','kids-movies','Family','family')) where id = 1;
