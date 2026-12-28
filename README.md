@@ -4,17 +4,21 @@ A party game you can run in your own living room. One laptop shows the game on t
 
 ![Family Night in action: joining with a QR code, answering on a phone, the scoreboard, the podium and picture guess](docs/demo.gif)
 
-## Let an AI agent set it up
+## Let an AI agent build it for you
 
-Give a coding agent (Claude Code, Codex, Cursor or similar) this prompt:
+Give this to a coding agent that can run commands on your computer (Claude Code, Codex, Cursor or similar):
 
+```text
+Clone https://github.com/sherajdev/family-night, read PROMPT.md and do what the prompt in it says. Start by asking me the group A questions.
 ```
-Clone https://github.com/sherajdev/family-night and set it up for my family. Follow AGENTS.md.
-```
 
-It will ask you a few questions and pause where you need to sign in. Prefer to do it yourself? Read on.
+It asks about your family, your evening and the games you like, shows you a plan, then sets everything up and tests it with you. You can read or edit the [full prompt](PROMPT.md) first.
 
-Want to run it without Supabase or Cloudflare? A fully local version is [designed](docs/local-architecture.md) but not built yet.
+It can also build a version that runs only on your laptop, without Supabase or Cloudflare. That version is [designed](docs/local-architecture.md) but not included here yet.
+
+Prefer to do it yourself? Read on.
+
+## What it does
 
 - **Quiz:** teams join with a PIN or QR code, answer against the clock, and faster right answers score more. Scoreboard after each question, podium at the end.
 - **Picture guess:** a hidden photo is revealed step by step and teams shout the answer.

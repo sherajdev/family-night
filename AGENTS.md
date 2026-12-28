@@ -12,6 +12,8 @@ You are setting up this app for a family. They may not be technical: explain eac
 
 ## Ask the user first
 
+If the user wants the full experience (interview, personalised questions, or the local version), follow the prompt in [PROMPT.md](PROMPT.md) and use this file for the commands. For a plain setup, ask:
+
 1. Host names to show on screen.
 2. Which region they are in.
 3. A host passcode (long, no quote characters). Ask them to put it in the `HOST_PASS` environment variable themselves so it stays out of the chat, if your tool allows.
