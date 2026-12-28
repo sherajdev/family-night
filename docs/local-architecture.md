@@ -35,14 +35,11 @@ Keeping the `/rest/v1/rpc/<name>` path means `scripts/` work unchanged.
 
 ## One seam in the browser code
 
-Only `api.js` and `live.js` talk to Supabase, plus three direct reads in `play.js` and `host/picture.js`. Move those reads into `api.js`, then offer two adapters with the same exports:
+Every backend call goes through `public/assets/js/client.js`. The browser demo already swaps that file for its own (`demo/client.js`), and the local version should do the same with `fetch` and `EventSource`. The local server can serve its own `client.js`, so nothing needs editing.
 
-```
-public/assets/js/backend/supabase.js   (current code)
-public/assets/js/backend/local.js      (fetch + EventSource)
-```
+## A head start
 
-`config.js` picks one with `BACKEND = 'supabase' | 'local'`. The local server can serve its own `config.js`, so nothing needs editing.
+`demo/engine.js` already has the game rules in plain JavaScript, tested in the demo. Start `rpc.mjs` from it, then add what the demo leaves out: the passcode check, saving to SQLite, and never sending the correct answer before reveal.
 
 ## Server layout
 
@@ -81,11 +78,10 @@ Plain HTTP on your own Wi-Fi: anyone on that network could see the traffic, incl
 
 ## Build order
 
-1. Move the direct reads into `api.js`. No change in behaviour.
-2. Server with static files, SQLite and the player functions.
-3. Host functions and SSE.
-4. Point `scripts/simulate.mjs` at both backends and compare scores. This is the acceptance test.
-5. Vendor the libraries, then update the README.
+1. Server with static files, SQLite and the player functions, based on `demo/engine.js`.
+2. Host functions and SSE.
+3. Point `scripts/simulate.mjs` at both backends and compare scores. This is the acceptance test.
+4. Vendor the libraries, then update the README.
 
 ## Available today, with Docker
 

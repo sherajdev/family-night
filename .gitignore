@@ -7,3 +7,4 @@ public/assets/video/
 .wrangler/
 supabase/.temp/
 supabase/.branches/
+dist/

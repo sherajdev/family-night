@@ -76,7 +76,8 @@ Report the site address, what you verified, and what you could not. Do not say i
 | Path | What |
 |---|---|
 | `public/` | The whole app. Plain ES modules, no build step |
-| `public/assets/js/api.js`, `live.js` | All talk to the backend |
+| `public/assets/js/client.js` | Connects to the backend. `api.js` and `live.js` use it |
+| `demo/` | Browser demo. `engine.js` is the game rules in JavaScript; if you change the SQL rules, change it too. Built by `scripts/build-demo.mjs` |
 | `supabase/migrations/` | Tables, row level security and the game logic (SQL functions). Add new files, do not edit old ones |
 | `content/GAMES.md` | Schedule, questions, picture answers |
 | `scripts/` | Upload content and photos, simulate a game |

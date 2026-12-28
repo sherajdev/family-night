@@ -2,6 +2,8 @@
 
 A party game you can run in your own living room. One laptop shows the game on the TV, and each team (say, one adult and one child) plays on one phone.
 
+**[Play the demo in your browser](https://familynight.sheraj.org)**. No sign-up, nothing to install.
+
 ![Family Night in action: joining with a QR code, answering on a phone, the scoreboard, the podium and picture guess](docs/demo.gif)
 
 ## Let an AI agent build it for you
@@ -177,6 +179,10 @@ Trivia goes out of date. The sample questions describe 2026, so check them befor
 ## Testing (optional)
 
 `HOST_PASS='your-passcode' node scripts/simulate.mjs 8` plays a game with 8 pretend phones. It ends any open game, so do not run it during the party.
+
+## The browser demo
+
+`node scripts/build-demo.mjs` builds the demo into `dist/demo`: the same app with a small game engine in the browser instead of Supabase, a pretend phone and three computer teams. It is only static files, so you can host it anywhere. Real phones cannot join it.
 
 ## How it is built
 

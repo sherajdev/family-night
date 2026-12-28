@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Family Night: play the demo</title>
+  <meta name="description" content="A living-room party game for families. Play a sample game in your browser: the TV on one side, your phone on the other." />
+  <meta name="theme-color" content="#0d1433" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f2c48'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23ffc53d' font-family='Georgia'>F</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo/demo.css" />
+</head>
+<body>
+  <header>
+    <h1>Family <span>Night</span> <small>Demo</small></h1>
+    <a href="https://github.com/sherajdev/family-night">Get it for your family</a>
+  </header>
+  <div class="guide">
+    <p id="hint" role="status">Loading the game…</p>
+    <div id="actions"></div>
+  </div>
+  <main>
+    <section class="tv" aria-label="The TV screen">
+      <h2>On the TV</h2>
+      <div class="frame" data-w="1280" data-h="720"><iframe id="host" title="Host and TV screen" allow="autoplay; fullscreen"></iframe></div>
+    </section>
+    <section class="phone" aria-label="Your phone">
+      <h2>Your team's phone</h2>
+      <div class="frame" data-w="390" data-h="720"><iframe id="phone" title="Your team's phone" allow="autoplay"></iframe></div>
+    </section>
+  </main>
+  <footer>This sample game runs in your browser with a made-up family. Real phones can't join the demo, and reloading starts it again.</footer>
+  <noscript>The demo needs JavaScript.</noscript>
+  <script type="module" src="demo/demo.js"></script>
+</body>
+</html>

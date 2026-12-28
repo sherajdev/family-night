@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #0d1433; color: #fff; font: 16px/1.5 'Plus Jakarta Sans', system-ui, sans-serif; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; }
+h1 { margin: 0; font: 600 26px/1.1 Fredoka, system-ui, sans-serif; }
+h1 span { color: #ffc53d; }
+h1 small { font: 700 13px/1 'Plus Jakarta Sans', system-ui, sans-serif; background: #3ddc97; color: #0d1433; border-radius: 999px; padding: 4px 10px; vertical-align: middle; }
+header a { color: #ffc53d; font-weight: 700; text-align: right; }
+.guide { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; min-height: 64px; margin: 0 20px; padding: 10px 18px; border-radius: 16px; background: #1b2a66; }
+.guide p { margin: 0; font-weight: 600; }
+#actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 12px; background: #ffc53d; color: #141c33; font: inherit; font-weight: 700; cursor: pointer; }
+button.quiet { background: #33458f; color: #fff; }
+a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+main { flex: 1; display: flex; justify-content: center; align-items: flex-start; gap: 20px; padding: 12px 20px; }
+h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: #c3ccf2; }
+.frame { position: relative; overflow: hidden; border-radius: 14px; background: #141b2d; border: 2px solid #33458f; }
+.phone .frame { border: 6px solid #05081a; border-radius: 26px; }
+iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+footer { padding: 8px 20px 16px; text-align: center; font-size: 14px; color: #c3ccf2; }
+@media (max-width: 760px) {
+  header { padding: 10px 14px; }
+  h1 { font-size: 22px; white-space: nowrap; }
+  header a { font-size: 14px; }
+  .guide { min-height: 104px; margin: 0; border-radius: 0; padding: 8px 14px; font-size: 15px; text-align: center; }
+  main { flex-direction: column; align-items: center; gap: 10px; padding: 10px; }
+}
